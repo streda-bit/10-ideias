@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tendência mundial: a estratégia que está lotando lojas físicas</title>
+<title>Uma ideia simples pode fazer sua loja virar o assunto do bairro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,6 +19,7 @@
     --accent: #E85D2F;
     --accent-dark: #c94a20;
     --gold: #F0DCD1;
+    --green: #1f7a4d;
   }
 
   *{box-sizing:border-box; margin:0; padding:0;}
@@ -63,13 +64,28 @@
   }
 
   /* ---------- Hero ---------- */
-  .hero{ padding-top: 38px; }
+  .hero{ padding-top: 30px; }
+  .personalized-tag{
+    display:none;
+    font-family:'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(232,93,47,0.1);
+    border: 1px solid rgba(232,93,47,0.35);
+    border-radius: 999px;
+    padding: 7px 14px;
+    margin-bottom: 16px;
+  }
+  .personalized-tag.show{ display:inline-block; }
   .headline{
     font-family:'Anton', 'Inter', sans-serif;
     font-weight: 400;
     text-transform: uppercase;
-    font-size: clamp(32px, 7vw, 52px);
-    line-height: 1.03;
+    font-size: clamp(32px, 7vw, 50px);
+    line-height: 1.05;
     color: var(--ink);
     opacity:0;
     transform: translateY(14px);
@@ -81,7 +97,7 @@
     font-size: 16.5px;
     color: var(--gray);
     margin-top: 16px;
-    max-width: 58ch;
+    max-width: 60ch;
     opacity:0;
     transform: translateY(14px);
     animation: riseIn .7s ease forwards .3s;
@@ -143,6 +159,52 @@
     color: #2b2b2b;
     font-style: italic;
     margin-bottom: 0;
+  }
+
+  .section-subhead{
+    font-family:'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    margin: 26px 0 10px;
+  }
+
+  /* ---------- Unlocked (revealed) strategies ---------- */
+  .unlocked-list{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap: 10px;
+    margin: 6px 0 4px;
+  }
+  .unlocked-item{
+    background: var(--paper-white);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--green);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .unlocked-item .u-head{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .unlocked-item .u-head svg{ width:18px; height:18px; color: var(--green); flex-shrink:0; }
+  .unlocked-item .u-title{
+    font-family:'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .unlocked-item .u-desc{
+    font-family:'Inter', sans-serif;
+    font-size: 13.5px;
+    color: var(--gray);
+    line-height: 1.5;
+    margin-left: 28px;
   }
 
   /* ---------- Locked list ---------- */
@@ -253,6 +315,48 @@
   }
   .author-guarantee svg{ flex-shrink:0; width:18px; height:18px; color: var(--accent); margin-top:1px; }
 
+  /* ---------- FAQ ---------- */
+  .faq{ margin: 34px 0 10px; }
+  .faq h2{
+    font-family:'Anton', sans-serif;
+    text-transform: uppercase;
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+  .faq-item{
+    border-bottom: 1px solid var(--line);
+    padding: 15px 0;
+  }
+  .faq-item summary{
+    font-family:'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14.5px;
+    cursor: pointer;
+    list-style: none;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap: 12px;
+  }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{
+    content:"+";
+    font-family:'Anton', sans-serif;
+    font-size: 20px;
+    color: var(--accent);
+    transition: transform .2s ease;
+    flex-shrink:0;
+  }
+  .faq-item[open] summary::after{ transform: rotate(45deg); }
+  .faq-item p{
+    font-family:'Inter', sans-serif;
+    font-size: 13.5px;
+    color: var(--gray);
+    margin-top: 10px;
+    max-width: 60ch;
+    line-height:1.6;
+  }
+
   /* ---------- Final offer ---------- */
   .offer{
     background: var(--ink);
@@ -289,7 +393,7 @@
     font-family:'Inter', sans-serif;
     color: #cfcfcf;
     font-size: 14px;
-    max-width: 42ch;
+    max-width: 46ch;
     margin: 0 auto 24px;
   }
   .cta-btn{
@@ -378,8 +482,9 @@ src="https://www.facebook.com/tr?id=1756246118900397&ev=PageView&noscript=1"
   <main class="wrap">
 
     <section class="hero">
-      <h1 class="headline">A loja que fez <span class="accent-line">a cidade inteira</span> sair à procura de um bilhete</h1>
-      <p class="dek">Uma estratégia simples, sem gastar com anúncio, transformou um pequeno comércio no assunto mais falado da cidade em poucos dias.</p>
+      <span class="personalized-tag" id="personalizedTag"></span>
+      <h1 class="headline">Uma ideia simples pode fazer <span class="accent-line">sua loja virar o assunto</span> do bairro</h1>
+      <p class="dek">Estratégias de marketing local e experiência do cliente, usadas em comércios ao redor do mundo, adaptadas pra realidade do pequeno negócio brasileiro — sem gastar rios de dinheiro com anúncio.</p>
 
       <div class="scene" aria-hidden="true">
         <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
@@ -449,23 +554,46 @@ src="https://www.facebook.com/tr?id=1756246118900397&ev=PageView&noscript=1"
 
     <section class="article">
       <div class="story-box">
-        <div class="story-tag">O caso que viralizou</div>
-        <p>Em uma cidade pequena, um lojista escondeu um único bilhete premiado em algum ponto da cidade — sem revelar onde, apenas avisando que existia. Bastou o boato circular para que moradores de bairros inteiros saíssem às ruas atrás do bilhete, comentando o assunto em grupos de WhatsApp e nos stories. Em poucos dias, a loja virou o principal assunto da cidade, sem gastar um único real com anúncio.</p>
+        <div class="story-tag">Veja como funciona na prática</div>
+        <p>Imagine uma hamburgueria de bairro aplicando a estratégia da Selfie Premiada — uma das que revelamos ainda nesta página: todo cliente que tira uma foto na fachada e marca a loja no story ganha uma porção de batata frita. Não é difícil imaginar o resultado: em poucas semanas, o Instagram da loja vira um mural de gente marcando amigos, o assunto se espalha pelo bairro, e no fim de semana a fila já passa da porta — tudo isso sem gastar 1 real com anúncio.</p>
       </div>
-      <p>Essa foi só uma de <strong>10 estratégias mapeadas</strong> — todas de baixo custo, todas testadas em lojas físicas reais. Veja abaixo, ainda bloqueadas:</p>
+      <p>Esse é só um exemplo de como aplicar <strong>1 das 10 estratégias</strong> reunidas neste manual. Pra você já sair daqui com algo na mão, liberamos 3 delas abaixo:</p>
     </section>
 
+    <ul class="unlocked-list">
+      <li class="unlocked-item">
+        <div class="u-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          <span class="u-title">Selfie Premiada na Fachada</span>
+        </div>
+        <div class="u-desc">Cliente tira foto na frente da loja, marca você no story, e ganha um mimo na hora. Simples, e gera conteúdo de graça no Instagram toda semana.</div>
+      </li>
+      <li class="unlocked-item">
+        <div class="u-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          <span class="u-title">Cartão de Fidelidade com Recorrência Social</span>
+        </div>
+        <div class="u-desc">Um cartão de fidelidade tradicional, com um toque: o cliente avança mais rápido quando marca um amigo junto. Cada cliente fiel vira quem traz gente nova.</div>
+      </li>
+      <li class="unlocked-item">
+        <div class="u-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          <span class="u-title">Notas de Dinheiro com QR Code</span>
+        </div>
+        <div class="u-desc">Um QR code discreto numa nota que circula pela cidade, levando quem escaneia direto pra um cupom surpresa da sua loja. Uma nota passa por dezenas de mãos — e qualquer uma pode virar cliente.</div>
+      </li>
+    </ul>
+
+    <div class="section-subhead">E mais 7 estratégias completas dentro do manual</div>
+
     <ul class="reveal-list" id="revealList">
-      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Estratégia 01</strong></span></div><span class="locked-tag">Bloqueada</span></li>
-      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Estratégia 02</strong></span></div><span class="locked-tag">Bloqueada</span></li>
-      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Estratégia 03</strong></span></div><span class="locked-tag">Bloqueada</span></li>
-      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Estratégia 04</strong></span></div><span class="locked-tag">Bloqueada</span></li>
-      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Estratégia 05</strong></span></div><span class="locked-tag">Bloqueada</span></li>
-      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Estratégia 06</strong></span></div><span class="locked-tag">Bloqueada</span></li>
-      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Estratégia 07</strong></span></div><span class="locked-tag">Bloqueada</span></li>
-      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Estratégia 08</strong></span></div><span class="locked-tag">Bloqueada</span></li>
-      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Estratégia 09</strong></span></div><span class="locked-tag">Bloqueada</span></li>
-      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Estratégia 10</strong></span></div><span class="locked-tag">Bloqueada</span></li>
+      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Envelope Unboxing com Vale-Presente</strong></span></div><span class="locked-tag">Bloqueada</span></li>
+      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Golden Ticket Escondido pela Cidade</strong></span></div><span class="locked-tag">Bloqueada</span></li>
+      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Caça aos Balões com Brindes Surpresa</strong></span></div><span class="locked-tag">Bloqueada</span></li>
+      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Entrevista de Rua com Prêmio na Hora</strong></span></div><span class="locked-tag">Bloqueada</span></li>
+      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Unboxing de Prêmio Gravado na Compra</strong></span></div><span class="locked-tag">Bloqueada</span></li>
+      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>"Multa de Trânsito" Premiada com QR Code</strong></span></div><span class="locked-tag">Bloqueada</span></li>
+      <li class="reveal-item"><div class="item-left"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Chave Premiada Escondida pela Cidade</strong></span></div><span class="locked-tag">Bloqueada</span></li>
     </ul>
 
     <section class="author-section">
@@ -484,10 +612,34 @@ src="https://www.facebook.com/tr?id=1756246118900397&ev=PageView&noscript=1"
       </div>
     </section>
 
+    <section class="faq">
+      <h2>Perguntas frequentes</h2>
+      <details class="faq-item">
+        <summary>Como eu recebo o material?</summary>
+        <p>Assim que o pagamento é confirmado, o manual completo fica disponível pra acesso imediato, direto na página de confirmação.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Funciona pra qualquer tipo de loja física?</summary>
+        <p>Sim. As estratégias foram pensadas pra comércio local em geral — moda, presentes, beleza, alimentação, entre outros — e são fáceis de adaptar pro seu tipo de negócio.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Preciso saber usar tráfego pago?</summary>
+        <p>Não. O guia bônus incluso ensina do zero, com passo a passo simples pra impulsionar no Instagram quando você quiser ir além do orgânico.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Em quanto tempo vejo resultado?</summary>
+        <p>Cada loja e cada cidade têm seu ritmo. Estratégias mais simples, como a Selfie Premiada, costumam gerar movimento já nas primeiras semanas de aplicação constante — outras dependem de quanto você coloca em prática.</p>
+      </details>
+      <details class="faq-item">
+        <summary>E se eu não gostar?</summary>
+        <p>Você tem até 7 dias para pedir reembolso, sem burocracia, caso sinta que não é pra você.</p>
+      </details>
+    </section>
+
     <div class="offer" id="offer">
       <div class="tag">Manual completo</div>
       <h2>Desbloqueie as 10 estratégias</h2>
-      <p class="sub">Incluindo o caso do bilhete premiado, explicado passo a passo, e mais 9 ações prontas para aplicar na sua loja.</p>
+      <p class="sub">São estratégias de marketing local e experiência do cliente, usadas em comércios ao redor do mundo — reunidas nesse manual e adaptadas pra realidade do pequeno negócio brasileiro.</p>
       <a href="#" id="ctaMain" class="cta-btn">Quero desbloquear agora</a>
       <p class="fine">Acesso imediato após a confirmação do pagamento</p>
     </div>
@@ -499,7 +651,7 @@ src="https://www.facebook.com/tr?id=1756246118900397&ev=PageView&noscript=1"
   </footer>
 
   <div class="sticky-cta" id="stickyCta">
-    <div class="stxt">10 estratégias bloqueadas</div>
+    <div class="stxt">10 estratégias · 3 já reveladas</div>
     <a href="#" id="ctaSticky" class="cta-btn">Desbloquear</a>
   </div>
 
@@ -507,6 +659,23 @@ src="https://www.facebook.com/tr?id=1756246118900397&ev=PageView&noscript=1"
   const CHECKOUT_URL = "https://pay.cakto.com.br/uic6di7_993274";
   document.getElementById('ctaMain').href = CHECKOUT_URL;
   document.getElementById('ctaSticky').href = CHECKOUT_URL;
+
+  // Personalização com base no quiz (parâmetro "nicho" na URL)
+  (function(){
+    const params = new URLSearchParams(window.location.search);
+    const nicho = params.get('nicho');
+    const labels = {
+      moda: 'loja de moda e acessórios',
+      presentes: 'loja de presentes e decoração',
+      beleza: 'loja de beleza e estética',
+      outro: 'loja física'
+    };
+    if (nicho && labels[nicho]) {
+      const tag = document.getElementById('personalizedTag');
+      tag.textContent = 'Preparado especialmente pra quem tem ' + labels[nicho];
+      tag.classList.add('show');
+    }
+  })();
 
   // Meta Pixel: dispara InitiateCheckout ao clicar em qualquer botão de CTA
   document.querySelectorAll('#ctaMain, #ctaSticky').forEach(function(btn){

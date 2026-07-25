@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descubra as estratégias certas pra sua loja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red: #B91C1C;
+    --ink: #171717;
+    --ink2: #0d0d10;
+    --paper-white: #FFFFFF;
+    --gray: #4B4B4B;
+    --gray-light: #8a8a8a;
+    --line: #E5E1DA;
+    --accent: #E85D2F;
+    --accent-dark: #c94a20;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html, body{ height:100%; }
+  body{
+    background: var(--ink2);
+    background-image: radial-gradient(circle at 50% 20%, rgba(232,93,47,0.18), transparent 60%);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 24px;
+  }
+  .card{
+    background: var(--paper-white);
+    border-radius: 14px;
+    max-width: 480px;
+    width:100%;
+    padding: 32px 28px 28px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  }
+  .top{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .step-label{
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+  }
+  .progress-track{
+    flex:1;
+    height: 6px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    width: 20%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width .35s ease;
+  }
+  .question{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    font-size: 24px;
+    line-height:1.2;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap: 10px;
+  }
+  .opt-btn{
+    text-align:left;
+    background: #FAFAF8;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family:'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor:pointer;
+    transition: border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .opt-btn:hover{
+    border-color: var(--accent);
+    background: #fff;
+    transform: translateY(-1px);
+  }
+  .opt-btn:active{ transform: translateY(0); }
+
+  .screen{ display:none; }
+  .screen.active{ display:block; }
+
+  .final-icon{
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--red));
+    display:flex; align-items:center; justify-content:center;
+    margin: 0 auto 18px;
+  }
+  .final-icon svg{ width: 28px; height:28px; color:#fff; }
+  .final-title{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    font-size: 26px;
+    text-align:center;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .final-sub{
+    text-align:center;
+    font-size: 15px;
+    color: var(--gray);
+    margin-bottom: 24px;
+    line-height:1.5;
+  }
+  .cta-btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    font-family:'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+    background: var(--accent);
+    padding: 16px 20px;
+    border-radius: 8px;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+    box-shadow: 0 10px 24px rgba(232,93,47,0.35);
+    transition: transform .18s ease, background .18s ease;
+  }
+  .cta-btn:hover{ background: var(--accent-dark); transform: translateY(-2px); }
+
+  .brand{
+    text-align:center;
+    margin-top: 18px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+</style>
+</head>
+<body>
+
+  <div>
+    <div class="card">
+
+      <!-- Q1 -->
+      <div class="screen active" data-screen="1">
+        <div class="top">
+          <span class="step-label">1/5</span>
+          <div class="progress-track"><div class="progress-fill" style="width:20%"></div></div>
+        </div>
+        <div class="question">Você tem uma loja física hoje?</div>
+        <div class="options">
+          <button class="opt-btn" data-q="tem_loja" data-v="sim" onclick="next(2)">Sim</button>
+          <button class="opt-btn" data-q="tem_loja" data-v="pensando" onclick="next(2)">Estou pensando em abrir</button>
+          <button class="opt-btn" data-q="tem_loja" data-v="marketing" onclick="next(2)">Não, trabalho com marketing para lojas</button>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="screen" data-screen="2">
+        <div class="top">
+          <span class="step-label">2/5</span>
+          <div class="progress-track"><div class="progress-fill" style="width:40%"></div></div>
+        </div>
+        <div class="question">Qual desses mais parece com o seu negócio?</div>
+        <div class="options">
+          <button class="opt-btn" data-q="nicho" data-v="moda" onclick="next(3)">Moda e acessórios</button>
+          <button class="opt-btn" data-q="nicho" data-v="presentes" onclick="next(3)">Presentes e decoração</button>
+          <button class="opt-btn" data-q="nicho" data-v="beleza" onclick="next(3)">Beleza e estética</button>
+          <button class="opt-btn" data-q="nicho" data-v="outro" onclick="next(3)">Outro segmento</button>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="screen" data-screen="3">
+        <div class="top">
+          <span class="step-label">3/5</span>
+          <div class="progress-track"><div class="progress-fill" style="width:60%"></div></div>
+        </div>
+        <div class="question">Como você atrai cliente pra loja hoje?</div>
+        <div class="options">
+          <button class="opt-btn" data-q="atracao" data-v="boca_a_boca" onclick="next(4)">Só boca a boca</button>
+          <button class="opt-btn" data-q="atracao" data-v="redes_sem_estrategia" onclick="next(4)">Redes sociais, mas sem estratégia</button>
+          <button class="opt-btn" data-q="atracao" data-v="anuncio" onclick="next(4)">Já invisto em anúncio</button>
+          <button class="opt-btn" data-q="atracao" data-v="nao_sei" onclick="next(4)">Não sei bem</button>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="screen" data-screen="4">
+        <div class="top">
+          <span class="step-label">4/5</span>
+          <div class="progress-track"><div class="progress-fill" style="width:80%"></div></div>
+        </div>
+        <div class="question">Você já tentou anunciar e não teve o resultado esperado?</div>
+        <div class="options">
+          <button class="opt-btn" data-q="anuncio_experiencia" data-v="gastou_sem_resultado" onclick="next(5)">Sim, gastei e não vendeu o esperado</button>
+          <button class="opt-btn" data-q="anuncio_experiencia" data-v="nunca_tentou" onclick="next(5)">Nunca tentei anunciar</button>
+          <button class="opt-btn" data-q="anuncio_experiencia" data-v="deu_certo" onclick="next(5)">Já deu certo, mas quero mais</button>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="screen" data-screen="5">
+        <div class="top">
+          <span class="step-label">5/5</span>
+          <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+        </div>
+        <div class="question">Qual seu maior desafio agora?</div>
+        <div class="options">
+          <button class="opt-btn" data-q="desafio" data-v="atrair" onclick="finish()">Atrair gente nova pra loja</button>
+          <button class="opt-btn" data-q="desafio" data-v="recorrencia" onclick="finish()">Fazer cliente voltar</button>
+          <button class="opt-btn" data-q="desafio" data-v="destacar" onclick="finish()">Me destacar da concorrência</button>
+          <button class="opt-btn" data-q="desafio" data-v="comeco" onclick="finish()">Não sei por onde começar</button>
+        </div>
+      </div>
+
+      <!-- Final -->
+      <div class="screen" data-screen="final">
+        <div class="final-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <div class="final-title">Perfeito!</div>
+        <div class="final-sub">Preparamos o material certo pro seu tipo de negócio. É só clicar abaixo pra ver as estratégias.</div>
+        <a href="index.html" id="ctaFinal" class="cta-btn">Ver agora</a>
+      </div>
+
+    </div>
+    <div class="brand">Economia Local · Diagnóstico rápido</div>
+  </div>
+
+<script>
+  const answers = {};
+
+  document.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      answers[btn.dataset.q] = btn.dataset.v;
+    });
+  });
+
+  function showScreen(n){
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelector('[data-screen="' + n + '"]').classList.add('active');
+  }
+
+  function next(n){
+    showScreen(n);
+  }
+
+  function finish(){
+    showScreen('final');
+    const params = new URLSearchParams();
+    if (answers.nicho) params.set('nicho', answers.nicho);
+    if (answers.desafio) params.set('desafio', answers.desafio);
+    if (answers.atracao) params.set('atracao', answers.atracao);
+    document.getElementById('ctaFinal').href = 'index.html?' + params.toString();
+  }
+</script>
+
+</body>
+</html>
